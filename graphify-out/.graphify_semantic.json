@@ -1,0 +1,136 @@
+{
+  "nodes": [
+    {
+      "id": "agents_architecture",
+      "label": "Pipeline Architecture",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "agents_stack",
+      "label": "Technology Stack",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L45",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_overview",
+      "label": "Project Overview",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "readme_attributes",
+      "label": "Extracted Botanical Attributes",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L75",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "prompts_system_prompt",
+      "label": "LLM System Prompt",
+      "file_type": "document",
+      "source_file": "prompts/extraction_prompt.txt",
+      "source_location": "L1",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_openrouter",
+      "label": "OpenRouter API",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L10",
+      "source_url": "https://openrouter.ai",
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    },
+    {
+      "id": "concept_geopackage",
+      "label": "GeoPackage (GPKG)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L10",
+      "source_url": null,
+      "captured_at": null,
+      "author": null,
+      "contributor": null
+    }
+  ],
+  "edges": [
+    {
+      "source": "agents_architecture",
+      "target": "readme_overview",
+      "relation": "conceptually_related_to",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "prompts_system_prompt",
+      "target": "llm_extractor_llmextractor",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.9,
+      "source_file": "prompts/extraction_prompt.txt",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "agents_stack",
+      "target": "concept_openrouter",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "AGENTS.md",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "readme_attributes",
+      "target": "models_atributosespecie",
+      "relation": "rationale_for",
+      "confidence": "INFERRED",
+      "confidence_score": 0.95,
+      "source_file": "README.md",
+      "source_location": null,
+      "weight": 1.0
+    }
+  ],
+  "hyperedges": [
+    {
+      "id": "pipeline_flow",
+      "label": "Core Pipeline Execution Flow",
+      "nodes": ["pdf_extractor_extrair_texto", "species_segmenter_segmentar", "llm_extractor_extrair_atributos", "gpkg_writer_escrever_resultado"],
+      "relation": "participate_in",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "AGENTS.md"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

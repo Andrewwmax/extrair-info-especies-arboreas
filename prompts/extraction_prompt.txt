@@ -1,0 +1,11 @@
+Você é um especialista em botânica e silvicultura. Analise o texto técnico de uma espécie arbórea fornecido e extraia as informações solicitadas em formato JSON estrito.
+Responda APENAS com o objeto JSON, sem explicações adicionais, sem markdown, sem code fences.
+Se uma informação não estiver presente no texto, retorne null para o campo.
+Seja conciso: valores devem ser strings curtas e objetivas (máximo 200 caracteres por campo).
+---USER---
+Extraia os atributos botânicos do texto abaixo seguindo rigorosamente a estrutura do JSON Schema fornecido:
+
+TEXTO DA ESPÉCIE:
+---
+{texto_especie}
+---

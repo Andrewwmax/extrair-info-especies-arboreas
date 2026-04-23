@@ -1,0 +1,401 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"identificacao",
+		"localizacao",
+		"dimensoes",
+		"morfologia",
+		"fenologia",
+		"infraestrutura",
+		"manejo_urbano",
+		"seguranca",
+		"ecologia_local",
+		"estetica"
+	],
+	"properties": {
+		"identificacao": {
+			"type": "object",
+			"description": "Dados taxonômicos e identificação básica.",
+			"required": [
+				"id",
+				"especie_cientifica",
+				"nome_popular"
+			],
+			"additionalProperties": false,
+			"properties": {
+				"id": {
+					"type": "integer",
+					"description": "Identificador único do registro."
+				},
+				"especie_cientifica": {
+					"type": "string",
+					"description": "Nome científico em nomenclatura binomial ou equivalente.",
+					"examples": [
+						"Lamanonia ternata"
+					]
+				},
+				"nome_popular": {
+					"type": "string",
+					"description": "Nome popular principal."
+				},
+				"familia_botanica": {
+					"type": [
+						"string",
+						"null"
+					],
+					"description": "Família botânica da espécie."
+				}
+			}
+		},
+		"localizacao": {
+			"type": "object",
+			"description": "Coordenadas de referência da ocorrência.",
+			"required": [
+				"latitude",
+				"longitude"
+			],
+			"additionalProperties": false,
+			"properties": {
+				"latitude": {
+					"type": "number",
+					"minimum": -90,
+					"maximum": 90
+				},
+				"longitude": {
+					"type": "number",
+					"minimum": -180,
+					"maximum": 180
+				}
+			}
+		},
+		"dimensoes": {
+			"type": "object",
+			"description": "Porte e medidas médias da espécie.",
+			"additionalProperties": false,
+			"properties": {
+				"altura_minima_comum_m": {
+					"type": "number",
+					"minimum": 0
+				},
+				"altura_maxima_comum_m": {
+					"type": "number",
+					"minimum": 0
+				},
+				"altura_maxima_potencial_m": {
+					"type": "number",
+					"minimum": 0
+				},
+				"dap_minimo_cm": {
+					"type": "number",
+					"minimum": 0
+				},
+				"dap_maximo_cm": {
+					"type": "number",
+					"minimum": 0
+				},
+				"dap_maximo_potencial_cm": {
+					"type": "number",
+					"minimum": 0
+				}
+			}
+		},
+		"morfologia": {
+			"type": "object",
+			"description": "Características visuais e estruturais.",
+			"additionalProperties": false,
+			"properties": {
+				"tipo_folhagem": {
+					"type": "string",
+					"enum": [
+						"Caducifolia",
+						"Semicaducifolia",
+						"Perenifolia",
+						"Semiperenifolia"
+					]
+				},
+				"formato_copa": {
+					"type": "string",
+					"enum": [
+						"Colunar",
+						"Arredondada",
+						"Oval",
+						"Larga",
+						"Achatada",
+						"Piramidal",
+						"Irregular",
+						"Umbeliforme"
+					]
+				},
+				"densidade_copa": {
+					"type": "string",
+					"enum": [
+						"Pouco densa",
+						"Media",
+						"Densa"
+					]
+				}
+			}
+		},
+		"fenologia": {
+			"type": "object",
+			"description": "Floração e eventos sazonais.",
+			"additionalProperties": false,
+			"properties": {
+				"cor_flor": {
+					"type": "string"
+				},
+				"tamanho_flor": {
+					"type": "string",
+					"enum": [
+						"Pequena",
+						"Media",
+						"Grande"
+					]
+				},
+				"floracao": {
+					"type": "object",
+					"description": "Períodos por região.",
+					"additionalProperties": false,
+					"properties": {
+						"sul": {
+							"type": "string"
+						},
+						"sudeste": {
+							"type": "string"
+						},
+						"centro_oeste": {
+							"type": "string"
+						},
+						"nordeste": {
+							"type": "string"
+						},
+						"norte": {
+							"type": "string"
+						}
+					}
+				}
+			}
+		},
+		"fruto": {
+			"type": "object",
+			"description": "Características do fruto.",
+			"additionalProperties": false,
+			"properties": {
+				"tipo_fruto": {
+					"type": "string"
+				},
+				"forma_fruto": {
+					"type": "string"
+				},
+				"comprimento_mm": {
+					"type": "string",
+					"description": "Faixa ou valor em milímetros. Ex: 10 a 18"
+				},
+				"largura_mm": {
+					"type": "string",
+					"description": "Faixa ou valor em milímetros. Ex: 3 a 5"
+				}
+			}
+		},
+		"infraestrutura": {
+			"type": "object",
+			"description": "Compatibilidade urbana e interferências.",
+			"additionalProperties": false,
+			"properties": {
+				"largura_minima_calcada_m": {
+					"type": "number",
+					"minimum": 0
+				},
+				"tipo_raiz": {
+					"type": "string",
+					"enum": [
+						"Agressiva",
+						"Pivotante",
+						"Profunda",
+						"Superficial",
+						"Mista"
+					]
+				},
+				"distancia_minima_tubulacao_m": {
+					"type": "number",
+					"minimum": 0
+				},
+				"altura_primeira_bifurcacao_m": {
+					"type": [
+						"number",
+						"string",
+						"null"
+					],
+					"description": "Altura média ou recomendação técnica."
+				},
+				"conflito_fiacao_aerea": {
+					"type": "string",
+					"enum": [
+						"Baixo",
+						"Medio",
+						"Alto"
+					]
+				}
+			}
+		},
+		"manejo_urbano": {
+			"type": "object",
+			"description": "Comportamento em ambiente urbano.",
+			"additionalProperties": false,
+			"properties": {
+				"ritmo_crescimento": {
+					"type": "string",
+					"enum": [
+						"Lento",
+						"Medio",
+						"Rapido"
+					]
+				},
+				"tolerancia_poda": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 5,
+					"description": "1 = baixa tolerância / 5 = excelente tolerância."
+				},
+				"resistencia_quebra": {
+					"type": "string",
+					"enum": [
+						"Baixa",
+						"Media",
+						"Alta"
+					],
+					"description": "Indica a resistência a quebra por vento."
+				},
+				"residuos_frutos_sujeira": {
+					"type": "string",
+					"enum": [
+						"Leve",
+						"Moderado",
+						"Intenso"
+					]
+				},
+				"residuos_folhas_sujeira": {
+					"type": "string",
+					"enum": [
+						"Leve",
+						"Moderado",
+						"Intenso"
+					]
+				},
+				"longevidade_media": {
+					"type": "number",
+					"minimum": 0
+				}
+			}
+		},
+		"seguranca": {
+			"type": "object",
+			"description": "Aspectos de risco ao público.",
+			"additionalProperties": false,
+			"properties": {
+				"possui_espinhos": {
+					"type": "boolean"
+				},
+				"alergenicidade_toxicidade": {
+					"type": "string",
+					"enum": [
+						"Nao descrita",
+						"Baixa",
+						"Media",
+						"Alta"
+					]
+				},
+				"estabilidade_copa": {
+					"type": "string",
+					"enum": [
+						"Estavel",
+						"Moderadamente estavel",
+						"Instavel"
+					]
+				}
+			}
+		},
+		"ecologia_local": {
+			"type": "object",
+			"description": "Relacionamento ecológico e exigências ambientais.",
+			"additionalProperties": false,
+			"properties": {
+				"biomas_ocorrencia": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": [
+							"Mata Atlantica",
+							"Cerrado",
+							"Caatinga",
+							"Amazonia",
+							"Pantanal",
+							"Pampa"
+						]
+					},
+					"uniqueItems": true
+				},
+				"exigencia_luminosa": {
+					"type": "string",
+					"enum": [
+						"Sol pleno",
+						"Sombra",
+						"Meia sombra",
+						"Mista"
+					]
+				},
+				"atracao_fauna": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": [
+							"Passaros",
+							"Insetos",
+							"Mamiferos",
+							"Polinizadores",
+							"Morcegos"
+						]
+					},
+					"uniqueItems": true
+				}
+			}
+		},
+		"estetica": {
+			"type": "object",
+			"description": "Valor ornamental e aparência.",
+			"additionalProperties": false,
+			"properties": {
+				"cor_folhagem": {
+					"type": "string"
+				},
+				"valor_ornamental": {
+					"type": "string",
+					"enum": [
+						"Baixo",
+						"Medio",
+						"Alto"
+					]
+				}
+			}
+		},
+		"metadados_ia": {
+			"type": "object",
+			"description": "Campos opcionais para rastrear preenchimento automático por IA.",
+			"additionalProperties": false,
+			"properties": {
+				"fonte_dados": {
+					"type": "string"
+				},
+				"confianca_geral": {
+					"type": "number",
+					"minimum": 0,
+					"maximum": 1
+				},
+				"observacoes": {
+					"type": "string"
+				}
+			}
+		}
+	}
+}

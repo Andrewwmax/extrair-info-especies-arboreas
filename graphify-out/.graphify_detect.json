@@ -1,0 +1,30 @@
+{
+    "files": {
+        "code": [
+            "test_graphfy.py",
+            "src/pipeline/exceptions.py",
+            "src/pipeline/gpkg_writer.py",
+            "src/pipeline/llm_extractor.py",
+            "src/pipeline/models.py",
+            "src/pipeline/pdf_extractor.py",
+            "src/pipeline/reporter.py",
+            "src/pipeline/species_segmenter.py",
+            "src/pipeline/__init__.py",
+            "src/pipeline/__main__.py"
+        ],
+        "document": [
+            "AGENTS.md",
+            "README.md",
+            "prompts/extraction_prompt.txt"
+        ],
+        "paper": [],
+        "image": [],
+        "video": []
+    },
+    "total_files": 13,
+    "total_words": 6751,
+    "needs_graph": false,
+    "warning": "Corpus is ~6,751 words - fits in a single context window. You may not need a graph.",
+    "skipped_sensitive": [],
+    "graphifyignore_patterns": 9
+}

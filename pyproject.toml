@@ -1,0 +1,45 @@
+[project]
+name = "extrair-info-especies-arboreas"
+version = "0.1.0"
+description = "Pipeline CLI para extração de atributos botânicos de PDFs e enriquecimento de GeoPackage"
+readme = "README.md"
+requires-python = ">=3.12"
+
+dependencies = [
+    "pdfplumber>=0.10",
+    "pydantic>=2.0",
+    "geopandas>=0.14",
+    "fiona>=1.9",
+    "httpx>=0.27",
+    "typer>=0.12",
+    "python-dotenv>=1.0",
+    "rapidfuzz>=3.0",
+    "graphifyy>=0.4.23",
+]
+
+[project.scripts]
+pipeline = "pipeline.__main__:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pipeline"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v --tb=short"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[dependency-groups]
+dev = [
+    "pypdf>=6.10.1",
+    "pytest>=8.0",
+    "pytest-httpx>=0.30",
+    "pytest-mock>=3.12",
+]
