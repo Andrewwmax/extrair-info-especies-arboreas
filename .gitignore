@@ -218,3 +218,7 @@ artefatos/
 *.gpkg
 *.gpkg-shm
 *.gpkg-wal
+
+*.zip
+graphify-out/
+.graphifyignore

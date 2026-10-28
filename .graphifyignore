@@ -1,9 +1,0 @@
-.venv/
-.venv
-.env
-uv.lock
-logs
-.vscode
-.pytest_cache
-tests
-docs
